@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Two Rivers Junk Removal, serving Lewiston, ID and Clarkston, WA</title>
+<meta name="description" content="Two Rivers clears garages, estates, and job sites across the Lewis Clark Valley. Same and next day slots. Free quote: (208) 816 9749.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=IBM+Plex+Mono:wght@400;500;600&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --river-deep:#15323d;
+    --river-mid:#2c5a6e;
+    --river-light:#7fa3b0;
+    --current:#6f9c85;
+    --current-dark:#557f6b;
+    --sand:#eae3d2;
+    --foam:#faf8f3;
+    --ink:#1b2523;
+    --ink-soft:#4a5854;
+    --gold:#b1893f;
+    --radius:14px;
+    --max:1120px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:'Work Sans',system-ui,sans-serif;
+    color:var(--ink);
+    background:var(--foam);
+    line-height:1.55;
+  }
+  h1,h2,h3{
+    font-family:'Bebas Neue',sans-serif;
+    letter-spacing:.02em;
+    line-height:1.02;
+    margin:0;
+    color:var(--river-deep);
+  }
+  .eyebrow{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:.72rem;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--current-dark);
+    display:flex;
+    align-items:center;
+    gap:.6em;
+    margin-bottom:.9em;
+  }
+  .eyebrow::before{
+    content:"";
+    width:22px;height:1px;
+    background:var(--current-dark);
+    display:inline-block;
+  }
+  a{color:inherit;}
+  img{max-width:100%;display:block;}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 24px;}
+  :focus-visible{outline:3px solid var(--gold);outline-offset:3px;}
+
+  /* header */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(250,248,243,.92);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid rgba(21,50,61,.1);
+  }
+  .nav{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:16px 24px;
+    max-width:var(--max);margin:0 auto;
+  }
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;}
+  .brand svg{width:34px;height:34px;flex-shrink:0;}
+  .brand span{
+    font-family:'Bebas Neue',sans-serif;
+    font-size:1.35rem;
+    color:var(--river-deep);
+    letter-spacing:.03em;
+  }
+  .nav-links{display:flex;align-items:center;gap:28px;}
+  .nav-links a{
+    font-size:.92rem;font-weight:500;text-decoration:none;color:var(--ink-soft);
+    transition:color .15s;
+  }
+  .nav-links a:hover{color:var(--river-deep);}
+  .nav-cta{
+    background:var(--river-deep);color:#fff !important;
+    padding:10px 18px;border-radius:999px;font-weight:600;font-size:.9rem;
+    transition:background .15s;
+  }
+  .nav-cta:hover{background:var(--current-dark);}
+  .menu-btn{display:none;background:none;border:none;cursor:pointer;padding:6px;}
+  .menu-btn svg{width:26px;height:26px;color:var(--river-deep);}
+
+  /* buttons */
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    padding:14px 26px;border-radius:999px;font-weight:600;font-size:1rem;
+    text-decoration:none;border:none;cursor:pointer;font-family:inherit;
+    transition:transform .15s ease, box-shadow .15s ease, background .15s;
+  }
+  .btn-primary{background:var(--current);color:#fff;}
+  .btn-primary:hover{background:var(--current-dark);transform:translateY(-1px);box-shadow:0 8px 20px rgba(85,127,107,.3);}
+  .btn-ghost{background:transparent;color:var(--river-deep);border:1.5px solid rgba(21,50,61,.35);}
+  .btn-ghost:hover{border-color:var(--river-deep);background:rgba(21,50,61,.05);}
+  .btn-block{width:100%;}
+  .btn:disabled{opacity:.6;cursor:not-allowed;transform:none;}
+
+  /* hero */
+  .hero{
+    position:relative;overflow:hidden;
+    padding:64px 0 40px;
+    background:linear-gradient(180deg,#fff 0%,var(--foam) 100%);
+  }
+  .hero-graphic{
+    position:relative;
+    width:100%;max-width:520px;margin:0 auto 8px;
+    aspect-ratio:1/.72;
+  }
+  .hero-graphic svg{width:100%;height:100%;display:block;}
+  .hero-copy{max-width:760px;margin:0 auto;text-align:center;}
+  .hero h1{font-size:clamp(2.6rem,7vw,4.4rem);margin-bottom:.3em;}
+  .hero h1 em{font-style:normal;color:var(--current-dark);}
+  .hero p.lede{
+    font-size:1.12rem;color:var(--ink-soft);max-width:600px;margin:0 auto 28px;
+  }
+  .hero-ctas{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-bottom:26px;}
+  .trust-row{
+    display:flex;gap:26px;flex-wrap:wrap;justify-content:center;
+    font-size:.9rem;color:var(--ink-soft);margin-bottom:14px;
+  }
+  .trust-row li{list-style:none;display:flex;align-items:center;gap:7px;}
+  .trust-row{padding:0;margin-top:0;}
+  .trust-row svg{width:16px;height:16px;color:var(--current-dark);flex-shrink:0;}
+  .call-line{
+    text-align:center;font-family:'IBM Plex Mono',monospace;font-size:.92rem;color:var(--river-mid);
+  }
+  .call-line a{font-weight:600;color:var(--river-deep);text-decoration:none;border-bottom:1px solid var(--current);}
+
+  /* wave divider */
+  .wave{display:block;width:100%;height:60px;}
+
+  /* section shells */
+  section{padding:76px 0;}
+  .section-alt{background:var(--sand);}
+  .section-deep{background:var(--river-deep);color:#fff;}
+  .section-deep h2,.section-deep h3{color:#fff;}
+  .section-deep .eyebrow{color:var(--river-light);}
+  .section-deep .eyebrow::before{background:var(--river-light);}
+  .section-head{max-width:640px;margin-bottom:44px;}
+  .section-head h2{font-size:clamp(2rem,4.2vw,2.7rem);margin-bottom:.28em;}
+  .section-head p{color:var(--ink-soft);font-size:1.02rem;}
+  .section-deep .section-head p{color:#cdd9d3;}
+
+  /* services grid */
+  .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+  .card{
+    background:#fff;border-radius:var(--radius);padding:26px;
+    border:1px solid rgba(21,50,61,.08);
+    transition:transform .15s, box-shadow .15s;
+  }
+  .card:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(21,50,61,.08);}
+  .card svg{width:30px;height:30px;color:var(--current-dark);margin-bottom:14px;}
+  .card h3{font-size:1.28rem;margin-bottom:.35em;}
+  .card p{color:var(--ink-soft);font-size:.94rem;margin:0;}
+  .strip{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:36px;}
+  .strip li{list-style:none;display:flex;align-items:center;gap:8px;font-size:.92rem;color:var(--ink-soft);}
+  .strip{padding:0;}
+  .strip svg{width:16px;height:16px;color:var(--current-dark);flex-shrink:0;}
+
+  /* how it works */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;counter-reset:step;}
+  .step{position:relative;padding-left:2px;}
+  .step .num{
+    font-family:'Bebas Neue',sans-serif;font-size:2.6rem;color:var(--current);
+    line-height:1;margin-bottom:8px;display:block;
+  }
+  .step h3{font-size:1.4rem;margin-bottom:.3em;}
+  .step p{color:#cdd9d3;font-size:.96rem;margin:0;}
+
+  /* pricing */
+  .price-tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:28px;}
+  .price-tab{
+    flex:1;min-width:110px;
+    background:#fff;border:1.5px solid rgba(21,50,61,.15);border-radius:12px;
+    padding:16px 10px;text-align:center;cursor:pointer;font-family:'IBM Plex Mono',monospace;
+    transition:border-color .15s, background .15s;
+  }
+  .price-tab strong{display:block;font-size:.86rem;color:var(--river-deep);font-weight:600;}
+  .price-tab span{display:block;font-size:.82rem;color:var(--ink-soft);margin-top:3px;}
+  .price-tab.active{border-color:var(--current-dark);background:#fff;box-shadow:0 0 0 3px rgba(111,156,133,.18);}
+  .price-detail{
+    background:#fff;border-radius:var(--radius);padding:30px 32px;
+    border:1px solid rgba(21,50,61,.08);
+  }
+  .price-detail h3{font-size:1.7rem;margin-bottom:.3em;}
+  .price-detail .amount{color:var(--gold);font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:1.05rem;display:block;margin-bottom:10px;}
+  .price-detail p{color:var(--ink-soft);margin:0 0 20px;}
+  .price-note{margin-top:24px;color:var(--ink-soft);font-size:.92rem;max-width:70ch;}
+
+  /* recent work / reputation - honest empty state */
+  .empty-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+  .empty-card{
+    border:1.5px dashed rgba(21,50,61,.25);border-radius:var(--radius);
+    padding:30px 22px;text-align:center;color:var(--ink-soft);
+  }
+  .empty-card svg{width:28px;height:28px;color:var(--river-light);margin-bottom:12px;}
+  .empty-card strong{display:block;color:var(--river-deep);font-family:'Bebas Neue',sans-serif;font-size:1.15rem;letter-spacing:.02em;margin-bottom:6px;}
+  .promise-list{display:grid;grid-template-columns:repeat(2,1fr);gap:16px 32px;margin-top:8px;}
+  .promise-list li{list-style:none;display:flex;gap:12px;align-items:flex-start;}
+  .promise-list{padding:0;}
+  .promise-list svg{width:20px;height:20px;color:var(--current);flex-shrink:0;margin-top:2px;}
+  .promise-list span{color:var(--ink-soft);font-size:.95rem;}
+
+  /* areas */
+  .area-cols{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:8px;}
+  .area-box{background:#fff;border-radius:var(--radius);padding:24px 26px;border:1px solid rgba(21,50,61,.08);}
+  .area-box h3{font-size:1.1rem;font-family:'IBM Plex Mono',monospace;text-transform:uppercase;letter-spacing:.06em;margin-bottom:14px;}
+  .area-box.no-fee h3{color:var(--current-dark);}
+  .area-box.fee h3{color:var(--gold);}
+  .area-box ul{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px;}
+  .area-box li{
+    background:var(--foam);border-radius:999px;padding:6px 14px;font-size:.88rem;color:var(--ink-soft);
+  }
+  .area-box.fee li{background:#fbf3e6;}
+  .hq-note{
+    display:flex;align-items:center;gap:10px;margin:26px 0 6px;
+    font-family:'IBM Plex Mono',monospace;font-size:.9rem;color:var(--river-mid);
+  }
+  .hq-dot{
+    width:12px;height:12px;border-radius:50%;background:var(--current);
+    box-shadow:0 0 0 4px rgba(111,156,133,.25);
+  }
+
+  /* contact */
+  .contact-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:48px;}
+  .contact-info dl{margin:0;}
+  .info-row{display:flex;gap:14px;margin-bottom:26px;}
+  .info-row svg{width:22px;height:22px;color:var(--current-dark);flex-shrink:0;margin-top:2px;}
+  .info-row strong{display:block;font-size:1rem;color:var(--river-deep);margin-bottom:2px;}
+  .info-row p{margin:0;color:var(--ink-soft);font-size:.95rem;}
+  .info-row a{text-decoration:none;color:var(--river-mid);border-bottom:1px solid rgba(44,90,110,.3);}
+
+  form{
+    background:#fff;border-radius:var(--radius);padding:32px;
+    border:1px solid rgba(21,50,61,.08);
+  }
+  .form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;}
+  .field{display:flex;flex-direction:column;gap:6px;}
+  .field label{font-size:.86rem;font-weight:600;color:var(--river-deep);}
+  .field input,.field select,.field textarea{
+    font-family:inherit;font-size:.96rem;padding:12px 14px;
+    border:1.5px solid rgba(21,50,61,.18);border-radius:9px;
+    background:var(--foam);color:var(--ink);
+  }
+  .field input:focus,.field select:focus,.field textarea:focus{
+    outline:none;border-color:var(--current-dark);background:#fff;
+  }
+  .field textarea{resize:vertical;min-height:90px;}
+  .form-msg{
+    margin-top:16px;padding:14px 16px;border-radius:10px;font-size:.92rem;display:none;
+  }
+  .form-msg.show{display:block;}
+  .form-msg.success{background:#eaf3ee;color:var(--current-dark);border:1px solid rgba(111,156,133,.4);}
+
+  footer{background:var(--river-deep);color:#cdd9d3;padding:40px 0 28px;}
+  .footer-grid{display:flex;justify-content:space-between;flex-wrap:wrap;gap:20px;align-items:flex-start;}
+  .footer-brand{display:flex;align-items:center;gap:10px;}
+  .footer-brand span{font-family:'Bebas Neue',sans-serif;font-size:1.2rem;color:#fff;}
+  footer p{font-size:.86rem;margin:.3em 0;color:#a9bab3;}
+  .footer-bottom{
+    margin-top:28px;padding-top:20px;border-top:1px solid rgba(255,255,255,.12);
+    font-size:.8rem;color:#8ba099;
+  }
+
+  @media (max-width:880px){
+    .grid-3{grid-template-columns:1fr 1fr;}
+    .steps{grid-template-columns:1fr;gap:34px;}
+    .contact-grid{grid-template-columns:1fr;}
+    .area-cols{grid-template-columns:1fr;}
+    .empty-grid{grid-template-columns:1fr;}
+  }
+  @media (max-width:640px){
+    .nav-links{
+      position:fixed;top:64px;left:0;right:0;background:var(--foam);
+      flex-direction:column;align-items:flex-start;padding:18px 24px 24px;
+      border-bottom:1px solid rgba(21,50,61,.1);
+      transform:translateY(-130%);transition:transform .25s ease;
+    }
+    .nav-links.open{transform:translateY(0);}
+    .menu-btn{display:block;}
+    .grid-3{grid-template-columns:1fr;}
+    .form-row{grid-template-columns:1fr;}
+    .promise-list{grid-template-columns:1fr;}
+    .price-tabs{overflow-x:auto;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{transition:none !important; scroll-behavior:auto !important;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="nav">
+    <a href="#top" class="brand">
+      <svg viewBox="0 0 40 40" fill="none" aria-hidden="true">
+        <path d="M4 6C13 6 16 16 20 20C24 16 27 6 36 6" stroke="#15323d" stroke-width="2.6" stroke-linecap="round"/>
+        <path d="M4 34C13 34 16 24 20 20C24 24 27 34 36 34" stroke="#6f9c85" stroke-width="2.6" stroke-linecap="round"/>
+      </svg>
+      <span>Two Rivers</span>
+    </a>
+    <div class="nav-links" id="navLinks">
+      <a href="#services">Services</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#areas">Where We Work</a>
+      <a href="#contact" class="nav-cta">Get a Free Quote</a>
+    </div>
+    <button class="menu-btn" id="menuBtn" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+  </nav>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-graphic" aria-hidden="true">
+        <svg viewBox="0 0 520 375" fill="none">
+          <path d="M10 20C120 20 160 140 260 190C360 140 400 20 510 20" stroke="#2c5a6e" stroke-width="4" stroke-linecap="round" opacity=".55"/>
+          <path d="M10 355C120 355 160 235 260 190C360 235 400 355 510 355" stroke="#6f9c85" stroke-width="4" stroke-linecap="round" opacity=".7"/>
+          <g transform="translate(232,172)">
+            <rect x="0" y="10" width="40" height="24" rx="3" fill="#15323d"/>
+            <rect x="40" y="0" width="18" height="34" rx="3" fill="#15323d"/>
+            <rect x="45" y="6" width="9" height="9" rx="1" fill="#eae3d2"/>
+            <circle cx="12" cy="36" r="5" fill="#15323d"/>
+            <circle cx="46" cy="36" r="5" fill="#15323d"/>
+          </g>
+        </svg>
+      </div>
+      <div class="hero-copy">
+        <div class="eyebrow" style="justify-content:center;">Snake and Clearwater Confluence, Lewiston, ID and Clarkston, WA</div>
+        <h1>Junk gone by <em>tomorrow</em>, valley wide.</h1>
+        <p class="lede">Two Rivers clears garages, estates, and job sites across the Lewis Clark Valley, with no truck rental, no dump run, and no heavy stuff left behind.</p>
+        <div class="hero-ctas">
+          <a href="#contact" class="btn btn-primary">Get a free quote</a>
+          <a href="#pricing" class="btn btn-ghost">See load pricing</a>
+        </div>
+        <ul class="trust-row">
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 13l4 4L19 7"/></svg>Same and next day slots</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 13l4 4L19 7"/></svg>Locally owned &amp; insured</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 13l4 4L19 7"/></svg>Donate &amp; recycle first</li>
+        </ul>
+        <p class="call-line">Call or text <a href="tel:+12088169749">(208) 816 9749</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services" class="section-alt">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">What We Haul</div>
+        <h2>Services built around the valley's jobs</h2>
+        <p>From a single old couch to a full estate cleanout, pick what fits, or just point at the pile and let us sort it out.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 13h18v5a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-5zM5 13V9a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v4M7 19v2M17 19v2"/></svg>
+          <h3>Furniture &amp; Appliances</h3>
+          <p>Couches, mattresses, washers, and fridges, carried out with no disassembly required on your end.</p>
+        </div>
+        <div class="card">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-4v-6H8v6H4a1 1 0 0 1-1-1v-9z"/></svg>
+          <h3>Garage &amp; Basement Cleanouts</h3>
+          <p>Years of storage sorted, hauled, and swept clean in a single visit.</p>
+        </div>
+        <div class="card">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 21V8l8-5 8 5v13M9 21v-6h6v6"/></svg>
+          <h3>Estate and Move Out Cleanouts</h3>
+          <p>Full property clearing handled with care, on your timeline for closing or handoff.</p>
+        </div>
+        <div class="card">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2C9 7 6 10 6 14a6 6 0 0 0 12 0c0-4-3-7-6-12z"/></svg>
+          <h3>Yard Debris &amp; Light Demo</h3>
+          <p>Brush, fencing, sheds, and light teardown material cleared from the site.</p>
+        </div>
+        <div class="card">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-5h6v5"/></svg>
+          <h3>Office &amp; Commercial Junk</h3>
+          <p>Desks, fixtures, and old inventory, scheduled around your business hours.</p>
+        </div>
+        <div class="card">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12h16M6 12V6a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v6M6 12v6a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-6"/></svg>
+          <h3>Single Item Pickup</h3>
+          <p>Hot tubs, pianos, and safes: the heavy one offs that need two people and a plan.</p>
+        </div>
+      </div>
+      <ul class="strip">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 13l4 4L19 7"/></svg>Serving the full Lewis Clark Valley</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 13l4 4L19 7"/></svg>Upfront pricing with no hidden fees</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 13l4 4L19 7"/></svg>We haul it, sweep it, and donate what we can</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="section-deep">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">How It Works</div>
+        <h2>Three steps, one visit</h2>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <span class="num">01</span>
+          <h3>Point &amp; price</h3>
+          <p>Call, text, or send a few photos. We quote it same day, before anyone shows up.</p>
+        </div>
+        <div class="step">
+          <span class="num">02</span>
+          <h3>We show up &amp; load</h3>
+          <p>A two person crew arrives in the window you picked. You point, they lift, and there's nothing for you to carry.</p>
+        </div>
+        <div class="step">
+          <span class="num">03</span>
+          <h3>Sweep, donate, haul</h3>
+          <p>Usable items get donated first. What's left is hauled and disposed of responsibly, area swept clean.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section id="pricing">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">Transparent Pricing</div>
+        <h2>You only pay for the room your junk takes</h2>
+        <p>Pricing runs by truck space, not by weight or guesswork. Tap a load size to see what's typically included.</p>
+      </div>
+
+      <div class="price-tabs" role="tablist" aria-label="Load sizes">
+        <button class="price-tab" data-size="1/8" role="tab"><strong>1/8 Load</strong><span>$99 to $149</span></button>
+        <button class="price-tab" data-size="1/4" role="tab"><strong>1/4 Load</strong><span>$179 to $249</span></button>
+        <button class="price-tab active" data-size="1/2" role="tab" aria-selected="true"><strong>1/2 Load</strong><span>$299 to $399</span></button>
+        <button class="price-tab" data-size="3/4" role="tab"><strong>3/4 Load</strong><span>$399 to $499</span></button>
+        <button class="price-tab" data-size="Full" role="tab"><strong>Full Load</strong><span>$499 to $649</span></button>
+      </div>
+
+      <div class="price-detail">
+        <h3 id="priceTitle">1/2 Load</h3>
+        <span class="amount" id="priceAmount">$299 to $399</span>
+        <p id="priceDesc">A bedroom set plus boxes, or a single car garage section.</p>
+        <a href="#contact" class="btn btn-primary" id="bookBtn">Book this size</a>
+      </div>
+
+      <p class="price-note">Every job starts with a free, no obligation on site or photo estimate. Final price is always confirmed before we start loading, never after. Jobs outside the Lewiston Clarkston area and Asotin include a transfer fee, confirmed with your quote.</p>
+    </div>
+  </section>
+
+  <!-- RECENT WORK (honest empty state — company is new) -->
+  <section class="section-alt">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">Recent Work</div>
+        <h2>Before &amp; after, around the valley</h2>
+        <p>We're just getting started in the Lewis Clark Valley, so real job photos will start filling this space soon.</p>
+      </div>
+      <div class="empty-grid">
+        <div class="empty-card">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 7h4l2-3h6l2 3h4v13H3V7z"/><circle cx="12" cy="13" r="3.5"/></svg>
+          <strong>First job, coming soon</strong>
+          Book with us and your cleanout could be the one featured here.
+        </div>
+        <div class="empty-card">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 7h4l2-3h6l2 3h4v13H3V7z"/><circle cx="12" cy="13" r="3.5"/></svg>
+          <strong>Garage cleanouts</strong>
+          Before and after shots posted after every job, with the owner's OK.
+        </div>
+        <div class="empty-card">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 7h4l2-3h6l2 3h4v13H3V7z"/><circle cx="12" cy="13" r="3.5"/></svg>
+          <strong>Estate and move outs</strong>
+          Full property clears documented start to finish.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REPUTATION -->
+  <section>
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">Reputation</div>
+        <h2>Building our name, one job at a time</h2>
+        <p>Two Rivers is new to the valley, and here's the standard every job is held to, straight from the crew.</p>
+      </div>
+      <ul class="promise-list">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 13l4 4L19 7"/></svg><span>The price we quote is the price you pay, confirmed before we load and never after.</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 13l4 4L19 7"/></svg><span>Usable furniture and goods get donated before anything goes to the dump.</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 13l4 4L19 7"/></svg><span>We show up in the window we give you, or we call ahead if that changes.</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 13l4 4L19 7"/></svg><span>The site gets swept clean before we leave, with no debris left behind.</span></li>
+      </ul>
+      <p class="price-note">Customer reviews will start appearing here as jobs are completed, and we're proud to let the work speak for itself.</p>
+    </div>
+  </section>
+
+  <!-- AREAS -->
+  <section id="areas" class="section-alt">
+    <div class="wrap">
+      <div class="section-head">
+        <div class="eyebrow">Where We Work</div>
+        <h2>Rooted at the confluence, reaching the whole valley</h2>
+        <p>Based where the Snake and Clearwater rivers meet, Two Rivers runs routes on both sides of the state line, with no extra charge for crossing the bridge.</p>
+      </div>
+      <div class="hq-note"><span class="hq-dot"></span> Two Rivers HQ, Lewiston, ID</div>
+      <div class="area-cols">
+        <div class="area-box no-fee">
+          <h3>No transfer fee</h3>
+          <ul>
+            <li>Lewiston, ID</li>
+            <li>Clarkston, WA</li>
+            <li>Asotin</li>
+            <li>Lewiston Orchards</li>
+            <li>Clarkston Heights</li>
+          </ul>
+        </div>
+        <div class="area-box fee">
+          <h3>Transfer fee applies</h3>
+          <ul>
+            <li>Orofino</li>
+            <li>Genesee</li>
+            <li>Culdesac</li>
+            <li>Pullman</li>
+            <li>Moscow</li>
+          </ul>
+        </div>
+      </div>
+      <p class="price-note">Jobs outside the Lewiston Clarkston area and Asotin include a transfer fee for drive time and disposal distance. It varies by location and load size, and we'll always confirm the exact amount before you book.</p>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="wrap contact-grid">
+      <div class="contact-info">
+        <div class="eyebrow">Get In Touch</div>
+        <h2 style="font-size:2.3rem;margin-bottom:.5em;">Get your free quote</h2>
+        <p style="color:var(--ink-soft);margin-bottom:28px;">Send a few details and a couple of photos if you've got them, and we'll follow up same day with a price.</p>
+
+        <div class="info-row">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 5a2 2 0 0 1 2-2h2.5l2 5-2 1.5a12 12 0 0 0 6 6l1.5-2 5 2V19a2 2 0 0 1-2 2C10.5 21 3 13.5 3 5z"/></svg>
+          <div><strong>Call or text</strong><p><a href="tel:+12088169749">(208) 816 9749</a>, seven days a week, 7am to 7pm</p></div>
+        </div>
+        <div class="info-row">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5h16v14H4z"/><path d="M4 6l8 7 8-7"/></svg>
+          <div><strong>Email</strong><p><a href="mailto:tworiversjunkremoval@gmail.com">tworiversjunkremoval@gmail.com</a></p></div>
+        </div>
+        <div class="info-row">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>
+          <div><strong>Based in</strong><p>Lewiston, ID, serving the full Lewis Clark Valley</p></div>
+        </div>
+        <div class="info-row">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+          <div><strong>Response time</strong><p>Most quotes answered within a few hours, same day</p></div>
+        </div>
+      </div>
+
+      <form id="quoteForm" novalidate>
+        <div class="form-row">
+          <div class="field">
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" placeholder="Jane Miller" required>
+          </div>
+          <div class="field">
+            <label for="phone">Phone</label>
+            <input type="tel" id="phone" name="phone" placeholder="(208) 555-0100" required>
+          </div>
+        </div>
+        <div class="field" style="margin-bottom:16px;">
+          <label for="address">Pickup address</label>
+          <input type="text" id="address" name="address" placeholder="Street, city" required>
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label for="service">Service needed</label>
+            <select id="service" name="service">
+              <option>Residential junk removal</option>
+              <option>Garage or basement cleanout</option>
+              <option>Estate or move out cleanout</option>
+              <option>Yard debris removal</option>
+              <option>Office or commercial junk</option>
+              <option>Single item pickup</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="loadSize">Estimated load size</label>
+            <select id="loadSize" name="loadSize">
+              <option value="1/8">1/8 load</option>
+              <option value="1/4">1/4 load</option>
+              <option value="1/2" selected>1/2 load</option>
+              <option value="3/4">3/4 load</option>
+              <option value="Full">Full load</option>
+              <option value="Not sure">Not sure</option>
+            </select>
+          </div>
+        </div>
+        <div class="field" style="margin-bottom:20px;">
+          <label for="details">What needs to go?</label>
+          <textarea id="details" name="details" placeholder="Item types, approximate amount, access notes"></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block" id="submitBtn">Request my free quote</button>
+        <div class="form-msg" id="formMsg"></div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">
+          <svg viewBox="0 0 40 40" width="26" height="26" fill="none" aria-hidden="true">
+            <path d="M4 6C13 6 16 16 20 20C24 16 27 6 36 6" stroke="#7fa3b0" stroke-width="2.6" stroke-linecap="round"/>
+            <path d="M4 34C13 34 16 24 20 20C24 24 27 34 36 34" stroke="#6f9c85" stroke-width="2.6" stroke-linecap="round"/>
+          </svg>
+          <span>Two Rivers Junk Removal</span>
+        </div>
+        <p>Locally owned junk removal serving the Lewis Clark Valley, Idaho and Washington.</p>
+      </div>
+      <div>
+        <p>(208) 816 9749</p>
+        <p>tworiversjunkremoval@gmail.com</p>
+        <p>Lewiston, ID 83501</p>
+      </div>
+    </div>
+    <div class="footer-bottom">© 2026 Two Rivers Junk Removal. All rights reserved.</div>
+  </div>
+</footer>
+
+<script>
+  // mobile menu
+  const menuBtn = document.getElementById('menuBtn');
+  const navLinks = document.getElementById('navLinks');
+  menuBtn.addEventListener('click', () => {
+    const open = navLinks.classList.toggle('open');
+    menuBtn.setAttribute('aria-expanded', open);
+  });
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    navLinks.classList.remove('open');
+    menuBtn.setAttribute('aria-expanded', 'false');
+  }));
+
+  // pricing tabs
+  const priceData = {
+    '1/8': {title:'1/8 Load', amount:'$99–$149', desc:'A few bags, a small pile, or a single piece of furniture.'},
+    '1/4': {title:'1/4 Load', amount:'$179–$249', desc:'Several furniture pieces, one large appliance, or a small room.'},
+    '1/2': {title:'1/2 Load', amount:'$299–$399', desc:'A bedroom set plus boxes, or a single car garage section.'},
+    '3/4': {title:'3/4 Load', amount:'$399–$499', desc:'Multiple rooms of furniture, a larger garage, or a small storage unit.'},
+    'Full': {title:'Full Load', amount:'$499–$649', desc:'A whole garage, a full estate cleanout, or a full storage unit.'}
+  };
+  const tabs = document.querySelectorAll('.price-tab');
+  const priceTitle = document.getElementById('priceTitle');
+  const priceAmount = document.getElementById('priceAmount');
+  const priceDesc = document.getElementById('priceDesc');
+  const loadSizeSelect = document.getElementById('loadSize');
+
+  function setSize(size){
+    tabs.forEach(t => {
+      const active = t.dataset.size === size;
+      t.classList.toggle('active', active);
+      t.setAttribute('aria-selected', active);
+    });
+    const d = priceData[size];
+    priceTitle.textContent = d.title;
+    priceAmount.textContent = d.amount;
+    priceDesc.textContent = d.desc;
+  }
+  tabs.forEach(t => t.addEventListener('click', () => setSize(t.dataset.size)));
+
+  document.getElementById('bookBtn').addEventListener('click', () => {
+    const active = document.querySelector('.price-tab.active');
+    if (active) loadSizeSelect.value = active.dataset.size;
+  });
+
+  // form
+  const form = document.getElementById('quoteForm');
+  const formMsg = document.getElementById('formMsg');
+  const submitBtn = document.getElementById('submitBtn');
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!form.checkValidity()) { form.reportValidity(); return; }
+    const name = document.getElementById('name').value.trim().split(' ')[0];
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Sending…';
+    setTimeout(() => {
+      formMsg.textContent = `Thanks${name ? ', ' + name : ''} — your request is in. We'll call or text you at the number you gave within a few hours.`;
+      formMsg.className = 'form-msg show success';
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Request my free quote';
+      form.reset();
+      document.getElementById('loadSize').value = '1/2';
+    }, 700);
+  });
+</script>
+</body>
+</html>
